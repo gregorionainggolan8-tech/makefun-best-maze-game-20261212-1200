@@ -299,7 +299,7 @@ function drawKeeper(ctx, run, nowMs) {
   let px = origin.x + (run.visual.x + 0.5) * size;
   let py = origin.y + (run.visual.y + 0.5) * size;
   const bumpAge = nowMs - run.bumpAt;
-  if (bumpAge < 180) {
+  if (bumpAge >= 0 && bumpAge < 180) {
     const shove = Math.sin((bumpAge / 180) * Math.PI) * size * 0.16;
     px += run.bumpDir.dx * shove;
     py += run.bumpDir.dy * shove;

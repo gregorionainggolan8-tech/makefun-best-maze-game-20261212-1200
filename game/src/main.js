@@ -99,6 +99,11 @@ function walkRouteForShot(fraction) {
   }
   run.visual = { ...run.player };
   run.particles = [];
+  // The staged walk runs on a simulated clock (nowMs += 420 per step); clear
+  // the transient effect stamps so the first real frame, timed by
+  // performance.now(), does not read them as effects from the future.
+  run.flashAt = -10000;
+  run.bumpAt = -10000;
 }
 
 function stageScreenshot(name) {
